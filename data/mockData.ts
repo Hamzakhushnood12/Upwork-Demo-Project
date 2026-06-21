@@ -21,13 +21,13 @@ export const profileData = {
   verified: true,
   subtitle: 'Triathlete, Creator',
   location: 'Cardiff-by-the-Sea, Encinitas, CA',
-  followers: '72.5k Followers',
+  followers: '72.5k',
   heroImage: imageUrl('ariana', 400, 533),
   avatar: imageUrl('ariana-avatar', 80, 80),
   stats: [
     { value: '64', label: 'PROFILE VIEWS', period: 'Last 7 days', change: '20%' },
     { value: '35', label: 'DP CHATS', period: 'Last 7 days', change: '14%' },
-    { value: '18', label: 'CONN...', period: 'Last 7 days', change: '8%' },
+    // { value: '18', label: 'CONN...', period: 'Last 7 days', change: '8%' },
   ],
   dpConversationsCount: 260,
   dpConversation: {

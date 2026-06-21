@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { FlashList } from '@shopify/flash-list';
+import { useState } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AvatarStack } from '@/components/Avatar';
@@ -29,7 +29,8 @@ export default function ContactsScreen() {
         </View>
       </View>
 
-      <View style={styles.content}>
+      <View>
+        <View style={styles.togglePillRow}>
         <TogglePillRow
           activeId={activeTab}
           onChange={setActiveTab}
@@ -38,7 +39,7 @@ export default function ContactsScreen() {
             { id: 'connections', label: `MIRRA Connections ${contactsMeta.connectionsCount}`, badge: contactsMeta.connectionsCount },
           ]}
         />
-
+</View>
         <FilterBar
           location={contactsMeta.location}
           viewOptions={['Grid', 'List', 'Map']}
@@ -132,4 +133,6 @@ const styles = StyleSheet.create({
     color: Colors.textSecondary,
     marginTop: 4,
   },
+  togglePillRow: 
+    { justifyContent: 'center', alignItems: 'center', borderRadius: BorderRadius.medium}
 });

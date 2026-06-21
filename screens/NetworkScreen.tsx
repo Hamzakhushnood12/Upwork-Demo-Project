@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Dimensions, StyleSheet, Text, View } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FilterBar } from '@/components/FilterBar';
@@ -10,6 +9,7 @@ import { InterestChipRow } from '@/components/InterestChipRow';
 import { NetworkUserCard } from '@/components/NetworkUserCard';
 import { Colors, FontFamily, Spacing, TabBarHeight, Typography } from '@/constants/theme';
 import { interestChips, networkMeta, networkUsers } from '@/data/mockData';
+import { FlashList } from '@shopify/flash-list';
 
 export default function NetworkScreen() {
   const insets = useSafeAreaInsets();
@@ -50,7 +50,7 @@ export default function NetworkScreen() {
           }}
           renderItem={({ item }) => (
             <GradientBorderCard width={cardWidth} style={{ marginBottom: Spacing.lg }}>
-              <NetworkUserCard user={item} width={cardWidth} />
+              <NetworkUserCard    user={item} width={cardWidth} />
             </GradientBorderCard>
           )}
         />

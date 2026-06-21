@@ -3,7 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import { BorderRadius, Colors, FontFamily, Spacing, Typography } from '@/constants/theme';
 
 import { BlurPill } from './BlurPill';
-import { Divider } from './Divider';
 
 interface StatItem {
   value: string;
@@ -18,18 +17,22 @@ interface StatsOverlayRowProps {
 
 export function StatsOverlayRow({ stats }: StatsOverlayRowProps) {
   return (
-    <BlurPill style={styles.container} intensity={80}>
+    <BlurPill style={styles.container} intensity={40}>
       <View style={styles.row}>
-        {stats.map((stat, index) => (
+        {stats.slice(0, 1).map((stat, index) => (
           <View key={stat.label} style={styles.statWrapper}>
-            {index > 0 ? <Divider vertical style={styles.divider} /> : null}
+            {/* {index > 0 ? <Divider vertical style={styles.divider} /> : null} */}
+            <Text style={[styles.value]}>{stat.value}</Text>
             <View style={styles.stat}>
-              <Text style={styles.value}>{stat.value}</Text>
               <Text style={styles.label}>{stat.label}</Text>
+              <View style={{flexDirection: 'row', alignItems: 'center', gap: 4}}>
               <Text style={styles.period}>{stat.period}</Text>
               <Text style={styles.change}>↑ {stat.change}</Text>
+              </View>
+             
             </View>
           </View>
+          
         ))}
       </View>
     </BlurPill>
@@ -38,9 +41,11 @@ export function StatsOverlayRow({ stats }: StatsOverlayRowProps) {
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: BorderRadius.medium,
-    marginHorizontal: Spacing.md,
+    borderRadius: BorderRadius.large,
+    marginHorizontal: Spacing.xs,
     marginTop: Spacing.md,
+    borderColor: 'transparent',
+    width: '50%',
   },
   row: {
     flexDirection: 'row',

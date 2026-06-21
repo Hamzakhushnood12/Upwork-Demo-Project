@@ -1,6 +1,6 @@
 import { Image, StyleSheet, View, ViewStyle } from 'react-native';
 
-import { BorderRadius, Colors, Typography } from '@/constants/theme';
+import { BorderRadius, Colors } from '@/constants/theme';
 
 interface AvatarProps {
   uri: string;

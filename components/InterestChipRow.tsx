@@ -23,6 +23,7 @@ export function InterestChipRow({
   showSearch = true,
 }: InterestChipRowProps) {
   return (
+    <View>
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
@@ -49,6 +50,7 @@ export function InterestChipRow({
         </Pressable>
       ) : null}
     </ScrollView>
+    </View>
   );
 }
 
@@ -56,6 +58,7 @@ const styles = StyleSheet.create({
   container: {
     gap: Spacing.sm,
     paddingVertical: Spacing.sm,
+    
   },
   chip: {
     flexDirection: 'row',
@@ -67,6 +70,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: Colors.border,
     gap: 6,
+    height: 32,
   },
   chipActive: {
     backgroundColor: Colors.textPrimary,

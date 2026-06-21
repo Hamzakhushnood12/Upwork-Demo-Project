@@ -47,10 +47,14 @@ export default function ProfileScreen() {
       <View style={styles.heroCard}>
         <Image source={{ uri: profileData.heroImage }} style={styles.heroImage} />
         <LinearGradient colors={['transparent', 'rgba(0,0,0,0.85)']} style={styles.heroGradient} />
+        <View style={styles.statsOverlays}>
         <StatsOverlayRow stats={profileData.stats} />
-        <Pressable style={({ pressed }) => [styles.gridBtn, { opacity: pressed ? 0.7 : 1 }]}>
+        <StatsOverlayRow stats={profileData.stats} />
+        </View>
+        
+        {/* <Pressable style={({ pressed }) => [styles.gridBtn, { opacity: pressed ? 0.7 : 1 }]}>
           <Ionicons name="grid-outline" size={18} color={Colors.textPrimary} />
-        </Pressable>
+        </Pressable> */}
         <View style={styles.bottomOverlay}>
           <LocationPill location={profileData.location} showFilter blurred />
           <BlurPill style={styles.profileBar} intensity={80}>
@@ -64,8 +68,12 @@ export default function ProfileScreen() {
                 <Text style={styles.subtitle}>{profileData.subtitle}</Text>
               </View>
               <View style={styles.followers}>
+                <View>
                 <Text style={styles.followersText}>{profileData.followers}</Text>
-                <Ionicons name="logo-instagram" size={16} color={Colors.textSecondary} />
+                <Text style={styles.followersText}>Followers</Text>
+                </View>
+               
+                <Ionicons name="logo-instagram" size={28} color={Colors.textSecondary} />
               </View>
             </View>
           </BlurPill>
@@ -132,6 +140,7 @@ const styles = StyleSheet.create({
     aspectRatio: 3 / 4,
     backgroundColor: Colors.card,
     marginBottom: Spacing.xxl,
+    width: '100%',
   },
   heroImage: {
     ...StyleSheet.absoluteFill,
@@ -185,7 +194,9 @@ const styles = StyleSheet.create({
   },
   followers: {
     alignItems: 'flex-end',
-    gap: 4,
+    flexDirection: 'row',
+   marginLeft: 8,
+   gap:4
   },
   followersText: {
     ...Typography.caption,
@@ -223,4 +234,8 @@ const styles = StyleSheet.create({
     color: Colors.textPrimary,
     fontWeight: '600',
   },
+  statsOverlays:{
+    flexDirection: 'row',
+    marginLeft:6
+  }
 });

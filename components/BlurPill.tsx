@@ -7,13 +7,14 @@ import { BorderRadius, Colors } from '@/constants/theme';
 interface BlurPillProps {
   children: ReactNode;
   style?: ViewStyle;
+  contentStyle?: ViewStyle;
   intensity?: number;
 }
 
-export function BlurPill({ children, style, intensity = 80 }: BlurPillProps) {
+export function BlurPill({ children, style, contentStyle, intensity = 80 }: BlurPillProps) {
   return (
     <View style={[styles.wrapper, style]}>
-      <BlurView intensity={intensity} tint="dark" style={styles.blur}>
+      <BlurView intensity={intensity} tint="dark" style={[styles.blur, contentStyle]}>
         {children}
       </BlurView>
     </View>

@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 6,
     backgroundColor: Colors.surface,
-    borderRadius: BorderRadius.pill,
+    borderRadius: BorderRadius.small,
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderWidth: 1,
